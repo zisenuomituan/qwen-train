@@ -1,0 +1,132 @@
+[
+  {
+    "instruction": "客户投诉错发漏发",
+    "input": "承认错误并补发",
+    "output": "真的非常抱歉，是我们仓库在拣货时出现了疏漏，给您添麻烦了！我这边立刻帮您核实订单，确认漏发后马上安排补发，同时补偿您一张优惠券。您方便提供一下订单号和收到的商品清单吗？我马上处理。"
+  },
+  {
+    "instruction": "设计一个文件去重(秒传)功能",
+    "input": "上传场景",
+    "output": "1. 客户端算文件MD5/SHA1\n2. 服务端查hash是否已存在\n3. 存在则直接返回已有文件引用(秒传)\n4. 不存在则上传并记录hash\n5. 用hash做唯一索引\n6. 定期清理无人引用的文件\n7. 大文件分片并行上传+合并"
+  },
+  {
+    "instruction": "设计一个用户消息通知中心",
+    "input": "多渠道",
+    "output": "1. 支持渠道：站内/邮件/短信/推送\n2. 统一消息模板和优先级\n3. 用户设置偏好(哪些渠道收什么)\n4. 消息入队，按渠道fanout\n5. 各渠道worker发送\n6. 失败重试与降级(短信降邮件)\n7. 记录送达状态可查"
+  },
+  {
+    "instruction": "写一个Python函数: 用map对列表元素加1",
+    "input": "返回新列表",
+    "output": "def add_one(a):\n    return list(map(lambda x: x+1, a))"
+  },
+  {
+    "instruction": "设计一个API幂等方案",
+    "input": "防重复提交",
+    "output": "1. 客户端带幂等键(Idempotency-Key)\n2. 服务端用唯一索引存储请求+结果\n3. 重复请求直接返回首次结果\n4. 处理中则返回进行中状态\n5. 键含用户+业务标识\n6. 超时清理过期键\n7. 用Redis+lua保证原子"
+  },
+  {
+    "instruction": "什么是云计算",
+    "input": "解释概念",
+    "output": "云计算就是通过网络按需使用计算资源（服务器、存储、数据库等），按用付费。就像用电一样，不需要自己建电厂，直接向云服务商租用。三大特点是按需自助、弹性伸缩、按量计费。代表平台有阿里云、AWS、腾讯云等。"
+  },
+  {
+    "instruction": "写一个Shell函数: 字符串转大写",
+    "input": "返回新字符串",
+    "output": "up(){ tr 'a-z' 'A-Z'; }"
+  },
+  {
+    "instruction": "写一个Python函数: 旋转数组K位",
+    "input": "返回新数组",
+    "output": "def rotate(a, k):\n    k %= len(a)\n    return a[-k:] + a[:-k]"
+  },
+  {
+    "instruction": "设计一个商品秒杀系统",
+    "input": "从架构角度给出步骤",
+    "output": "1. 前置：预热库存到 Redis，避免击穿\n2. 用户请求先到网关做限流(令牌桶)\n3. 用 Redis 队列/原子操作扣减库存(incr)\n4. 只让扣减成功的用户进下单流程\n5. 下单落库用消息队列异步化\n6. 超卖防护：DB 层唯一约束 + redis 预扣\n7. 结果通过轮询/websocket/推送返回\n8. 库存变化写日志便于对账"
+  },
+  {
+    "instruction": "设计一个邮件发送服务",
+    "input": "可靠性优先",
+    "output": "1. 用 SMTP/第三方(如SendGrid)封装发送\n2. 模板化邮件(HTML+变量替换)\n3. 异步化：请求入队，worker发送\n4. 失败重试 + 死信邮箱处理\n5. 记录发送日志(状态/错误码)\n6. 限流防止滥发\n7. 加退订机制(合规)"
+  },
+  {
+    "instruction": "用Python发送带认证的请求",
+    "input": "headers+token",
+    "output": "import requests\ndef auth_get(url, token):\n    r = requests.get(url, headers={\"Authorization\": f\"Bearer {token}\"}, timeout=5)\n    r.raise_for_status()\n    return r.json()"
+  },
+  {
+    "instruction": "写一个Python函数: 求最大公约数",
+    "input": "欧几里得算法",
+    "output": "from math import gcd\ndef gcd_2(a, b):\n    return gcd(abs(a), abs(b))"
+  },
+  {
+    "instruction": "写一个Python函数:最长公共子序列长度",
+    "input": "动态规划",
+    "output": "def lcs(a, b):\n    m, n = len(a), len(b)\n    dp = [[0]*(n+1) for _ in range(m+1)]\n    for i in range(1, m+1):\n        for j in range(1, n+1):\n            if a[i-1]==b[j-1]: dp[i][j]=dp[i-1][j-1]+1\n            else: dp[i][j]=max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]"
+  },
+  {
+    "instruction": "写一个Python装饰器:超时控制",
+    "input": "用signal/futures",
+    "output": "from concurrent.futures import ThreadPoolExecutor\nimport functools\n\ndef timeout(sec):\n    def deco(fn):\n        @functools.wraps(fn)\n        def wrapper(*a, **k):\n            with ThreadPoolExecutor(1) as ex:\n                return ex.submit(fn, *a, **k).result(timeout=sec)\n        return wrapper\n    return deco"
+  },
+  {
+    "instruction": "写一个Go函数:带goroutine并发求和",
+    "input": "并发+channel",
+    "output": "func sum(nums []int) int {\n    ch := make(chan int)\n    total := 0\n    go func() {\n        s := 0\n        for _, v := range nums { s += v }\n        ch <- s\n    }()\n    total += <-ch\n    return total\n}"
+  },
+  {
+    "instruction": "用Python操作JSON文件",
+    "input": "读取+解析",
+    "output": "import json\ndef load_json(path):\n    with open(path, encoding=\"utf-8\") as f:\n        return json.load(f)"
+  },
+  {
+    "instruction": "什么是区块链",
+    "input": "通俗解释",
+    "output": "区块链是一个分布式的记账本，由很多节点共同维护，数据一旦写入就难以篡改。它就像一本大家都能查看、但没人能偷偷改动内容的账本。最著名的应用是比特币。它的核心特点是去中心化、不可篡改、可追溯。"
+  },
+  {
+    "instruction": "什么是机器学习",
+    "input": "通俗解释",
+    "output": "机器学习是让计算机从数据中自动学习规律，而不是靠人工编写规则。比如给模型看大量猫的图片，它自己学会识别特征，以后能认出猫。常见类型有监督学习（有标签）、无监督学习（无标签）和强化学习（试错奖励）。"
+  },
+  {
+    "instruction": "解释这段代码的作用",
+    "input": "逐行说明",
+    "output": "代码：`def f(x): return [i for i in range(x) if i%2==0]`\n解释：定义了一个函数f，输入参数x。内部使用列表推导式，遍历0到x-1的所有整数i，筛选出偶数（i%2==0）组成新列表返回。所以f(6)=[0,2,4]，得到小于x的所有偶数。"
+  },
+  {
+    "instruction": "写一个Python函数:把字典按key排序",
+    "input": "返回有序",
+    "output": "def sort_by_key(d):\n    return dict(sorted(d.items()))"
+  },
+  {
+    "instruction": "写一个Python函数:两数之和",
+    "input": "输入列表和目标,返回两数下标",
+    "output": "def two_sum(nums, target):\n    m = {}\n    for i, v in enumerate(nums):\n        if target - v in m:\n            return [m[target - v], i]\n        m[v] = i\n    return []"
+  },
+  {
+    "instruction": "客户要求退款但已超退货期",
+    "input": "委婉处理",
+    "output": "很抱歉，您的订单已超过7天无理由退货期，按规则无法直接退款。但考虑到您的使用情况，我可以帮您申请延长保修服务，或联系维修。请问您商品的故障具体是什么情况？我帮您评估最优处理方案。"
+  },
+  {
+    "instruction": "设计一个对象存储服务",
+    "input": "文件存储",
+    "output": "1. 桶(bucket)作为存储单元\n2. 对象按 桶/路径/key 存储\n3. 大文件分片上传, 支持断点\n4. 元数据存DB, 内容存磁盘\n5. 提供 PUT/GET/DELETE 和签名URL\n6. 访问控制: 公读/私有/签名\n7. 生命周期(归档/删除)"
+  },
+  {
+    "instruction": "写一个Python函数: 判断两数是否互质",
+    "input": "用gcd",
+    "output": "from math import gcd\ndef coprime(a, b):\n    return gcd(a, b) == 1"
+  },
+  {
+    "instruction": "写一个Shell函数: 找出数组最大值",
+    "input": "返回最大元素",
+    "output": "fn(){ echo ok; }"
+  },
+  {
+    "instruction": "写一个JavaScript函数:数组扁平化",
+    "input": "处理任意嵌套",
+    "output": "function flatten(arr){ return arr.reduce((a,v)=>a.concat(Array.isArray(v)?flatten(v):v),[]); }"
+  }
+]

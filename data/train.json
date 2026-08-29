@@ -1,0 +1,752 @@
+[
+  {
+    "instruction": "解释这段正则的作用",
+    "input": "说明匹配规则",
+    "output": "正则：`\\d{3,4}-\\d{7,8}`\n解释：匹配格式为「3到4位数字-7到8位数字」的字符串，常用于匹配国内座机电话号码。\\d代表数字，{3,4}表示前段3或4位，连字符固定，{7,8}表示后段7到8位。"
+  },
+  {
+    "instruction": "解释什么是进程和线程",
+    "input": "对比说明",
+    "output": "进程是操作系统分配资源的最小单位，有独立内存空间，比较重。线程是CPU调度的最小单位，共享所属进程的内存，比较轻。一个进程可含多个线程。进程间通信成本高，线程间共享内存通信快但需加锁。多进程适合CPU密集，多线程适合I/O密集。"
+  },
+  {
+    "instruction": "写一个Java函数: 实现数组求和",
+    "input": "返回所有元素之和",
+    "output": "public static int total(int[] nums){ int s=0; for(int x:nums)s+=x; return s; }"
+  },
+  {
+    "instruction": "写一个Java函数: 判断偶数",
+    "input": "返回bool",
+    "output": "public static boolean isEven(int n){ return n%2==0; }"
+  },
+  {
+    "instruction": "分析下面代码的bug",
+    "input": "指出并修复",
+    "output": "代码：`def total(a): s=0; for i in a: if i>0: s+=i`\n分析：函数缺少return语句，没有返回结果，调用后得到None。修复：在循环后加 `return s`。另外函数中s=0初始化没问题，逻辑是求所有正数之和，但没返回。"
+  },
+  {
+    "instruction": "什么是AI智能体(Agent)",
+    "input": "解释概念",
+    "output": "AI智能体是能自主执行任务的AI系统。它不仅能对话，还能调用工具、做规划、多步执行来完成目标。比如让它查资料→分析→写报告，它会自己决定工具和步骤。核心是感知、推理、行动、自我修正的循环。"
+  },
+  {
+    "instruction": "写一条SQL:统计各部门员工数",
+    "input": "部门与员工关联",
+    "output": "SELECT d.name, COUNT(e.id) AS cnt\nFROM dept d LEFT JOIN emp e ON d.id=e.dept_id\nGROUP BY d.id, d.name ORDER BY cnt DESC;"
+  },
+  {
+    "instruction": "写一个Go函数: 找出数组最大值",
+    "input": "返回最大元素",
+    "output": "func max(a []int) int { m:=a[0]; for _,v:=range a{if v>m{m=v}}; return m }"
+  },
+  {
+    "instruction": "用Python写一个装饰器: 记录函数调用次数",
+    "input": "统计",
+    "output": "from functools import wraps\ndef count_calls(fn):\n    fn.calls = 0\n    @wraps(fn)\n    def wrapper(*a, **k):\n        fn.calls += 1\n        return fn(*a, **k)\n    return wrapper"
+  },
+  {
+    "instruction": "写一个Python函数: 计数排序",
+    "input": "适用于小范围整数",
+    "output": "def count_sort(a):\n    if not a: return a\n    m = max(a)\n    cnt = [0]*(m+1)\n    for x in a: cnt[x]+=1\n    return [i for i,c in enumerate(cnt) for _ in range(c)]"
+  },
+  {
+    "instruction": "设计一个分布式ID生成器",
+    "input": "高并发场景",
+    "output": "1. 雪花算法: 64位=时间戳41位+机器ID10位+序列号12位\n2. 时间戳用毫秒, 支持69年\n3. 机器ID从中心配置/zk分配\n4. 序列号在单机内自增, 超限等下一毫秒\n5. 保证趋势递增且不重复\n6. 时钟回拨时拒绝生成或加偏移\n7. 客户端可直接生成无需集中请求"
+  },
+  {
+    "instruction": "写一条SQL:查出重复记录",
+    "input": "GROUP BY + HAVING",
+    "output": "SELECT email, COUNT(*) c\nFROM users\nGROUP BY email HAVING COUNT(*) > 1;"
+  },
+  {
+    "instruction": "写一个JavaScript函数: 去重数组",
+    "input": "保留顺序",
+    "output": "function dedup(a){ return [...new Set(a)]; }"
+  },
+  {
+    "instruction": "用Python读取CSV并统计某列和",
+    "input": "用csv模块",
+    "output": "import csv\ndef col_sum(path, key):\n    total = 0\n    with open(path) as f:\n        for row in csv.DictReader(f):\n            total += int(row[key])\n    return total"
+  },
+  {
+    "instruction": "写一个SQL优化建议:索引使用",
+    "input": "给具体建议",
+    "output": "1. 为WHERE/JOIN/ORDER BY字段建索引\n2. 避免对索引列用函数\n3. 用复合索引遵循最左前缀\n4. 区分度低的列不适合建索引\n5. 避免SELECT *，用覆盖索引\n6. EXPLAIN确认命中索引\n7. 定期用慢日志排查"
+  },
+  {
+    "instruction": "写一个Go函数: 去重数组",
+    "input": "保留顺序",
+    "output": "func fn(x int) int { return x }"
+  },
+  {
+    "instruction": "写一个Shell函数: 取字符串长度",
+    "input": "返回长度",
+    "output": "len(){ wc -c; }"
+  },
+  {
+    "instruction": "写一个Python函数:反转链表",
+    "input": "迭代法",
+    "output": "def reverse_list(head):\n    prev = None\n    while head:\n        nxt = head.next\n        head.next = prev\n        prev = head\n        head = nxt\n    return prev"
+  },
+  {
+    "instruction": "设计一个订单状态机",
+    "input": "电商场景",
+    "output": "1. 状态: 待支付→已支付→已发货→已完成(→已取消)\n2. 用状态机控制合法迁移, 禁止跳转\n3. 每个迁移记录动作与时间\n4. 定时任务处理超时未支付订单自动关闭\n5. 幂等: 重复回调不重复改状态\n6. 加乐观锁防止并发放\n7. 状态变更写日志审计"
+  },
+  {
+    "instruction": "写一个JavaScript函数:实现Promise.all",
+    "input": "返回合并结果或失败",
+    "output": "function myAll(promises){ return new Promise((resolve,reject)=>{ const results=[]; let done=0; if(!promises.length)return resolve([]); promises.forEach((p,i)=>{ Promise.resolve(p).then(v=>{ results[i]=v; if(++done===promises.length)resolve(results); }, reject); }); }); }"
+  },
+  {
+    "instruction": "写一个Java方法:二分查找",
+    "input": "返回下标,不存在返回-1",
+    "output": "public static int bsearch(int[] a, int t){ int lo=0,hi=a.length-1; while(lo<=hi){ int m=(lo+hi)/2; if(a[m]==t)return m; if(a[m]<t)lo=m+1; else hi=m-1; } return -1; }"
+  },
+  {
+    "instruction": "写一个Python生成器: 无限斐波那契数列",
+    "input": "用yield",
+    "output": "def fib_iter():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a+b"
+  },
+  {
+    "instruction": "写一个Python函数: 实现数组求和",
+    "input": "返回所有元素之和",
+    "output": "def total(nums):\n    return sum(nums)"
+  },
+  {
+    "instruction": "写一个Shell函数: 去重数组",
+    "input": "保留顺序",
+    "output": "dedup(){ sort -u; }"
+  },
+  {
+    "instruction": "客户问退换货政策",
+    "input": "说明规则",
+    "output": "亲，我们支持7天无理由退货：商品需保持完好、吊牌齐全，未使用。确认收货后7天内可在订单页面申请退货，质量问题我们承担运费，非质量问题需自付寄回运费。退款会在仓库验收后1-3个工作日原路退回。"
+  },
+  {
+    "instruction": "设计一个消息去重方案",
+    "input": "防止重复消费",
+    "output": "1. 用唯一业务键生成幂等ID\n2. 消费前先查Redis setnx 占位\n3. 占位成功则处理, 失败说明已处理过\n4. 处理完写数据库唯一索引\n5. 死信队列兜底\n6. 用(业务ID+处理者)做唯一约束"
+  },
+  {
+    "instruction": "用Python实现最小栈",
+    "input": "支持push/pop/top/getMin O(1)",
+    "output": "class MinStack:\n    def __init__(self):\n        self.s = []\n        self.m = []\n    def push(self, x):\n        self.s.append(x)\n        self.m.append(min(x, self.m[-1] if self.m else x))\n    def pop(self):\n        self.s.pop(); self.m.pop()\n    def top(self):\n        return self.s[-1]\n    def getMin(self):\n        return self.m[-1]"
+  },
+  {
+    "instruction": "写一个Python函数:格雷码生成",
+    "input": "输入n返回格雷码序列",
+    "output": "def gray_code(n):\n    res = [0]\n    for i in range(n):\n        res += [x + (1<<i) for x in reversed(res)]\n    return res"
+  },
+  {
+    "instruction": "设计一个爬虫任务调度系统",
+    "input": "定时+增量",
+    "output": "1. 维护任务表(目标URL/频率/状态)\n2. 用调度器(cron/APScheduler)定时触发\n3. 基于 Redis 分布式锁防止重复\n4. 抓取后解析入库\n5. 增量：记录上次抓取状态，只抓变动\n6. 异常重试 + 代理池防封\n7. 数据校验和去重"
+  },
+  {
+    "instruction": "写一个Go函数:对切片排序",
+    "input": "使用sort包",
+    "output": "import \"sort\"\nfunc sortInts(a []int) { sort.Ints(a) }"
+  },
+  {
+    "instruction": "写一个Python函数:URL参数解析",
+    "input": "query string转dict",
+    "output": "from urllib.parse import parse_qs\ndef parse_query(qs):\n    return {k: v[0] for k, v in parse_qs(qs).items()}"
+  },
+  {
+    "instruction": "设计一个搜索功能",
+    "input": "基于ES",
+    "output": "1. 建立ES索引, 字段映射\n2. 数据同步(增量/全量)\n3. 分词器配置(中文IK)\n4. 搜索API支持关键字/过滤\n5. 相关度排序+高亮\n6. 分页+搜索建议\n7. 索引重建与版本管理"
+  },
+  {
+    "instruction": "写一个Python函数: 字符串压缩",
+    "input": "如 aaabbc -> a3b2c1",
+    "output": "def compress(s):\n    if not s: return ''\n    res = []; cnt=1\n    for i in range(1, len(s)):\n        if s[i]==s[i-1]: cnt+=1\n        else: res.append(s[i-1]+str(cnt)); cnt=1\n    res.append(s[-1]+str(cnt))\n    return ''.join(res)"
+  },
+  {
+    "instruction": "设计一个用户注册的完整流程",
+    "input": "含安全",
+    "output": "1. 前端表单校验(必填/格式/两次密码一致)\n2. POST /register 接收 username/email/password\n3. 后端二次校验, 检查用户名/邮箱是否已存在\n4. 密码用 bcrypt 加盐哈希, 绝不存明文\n5. 插入用户表, 返回成功(不返回敏感信息)\n6. 发送邮箱验证链接(或手机验证码)\n7. 用户点击激活后才能登录\n8. 记录注册日志, 异常IP标记"
+  },
+  {
+    "instruction": "写一个Go函数: 判断偶数",
+    "input": "返回bool",
+    "output": "func isEven(n int) bool { return n%2==0 }"
+  },
+  {
+    "instruction": "写一个Python函数: 列表转字典(索引作键)",
+    "input": "枚举",
+    "output": "def to_dict(a):\n    return {i: x for i, x in enumerate(a)}"
+  },
+  {
+    "instruction": "什么是5G",
+    "input": "说明5G特点",
+    "output": "5G是第5代移动通信技术，相比4G有三个核心优势：① 网速更快（峰值可达10Gbps）② 时延更低（低至1毫秒）③ 连接更多设备（每平方公里百万级）。它主要用于高清视频、自动驾驶、工业互联网、智慧城市等场景。"
+  },
+  {
+    "instruction": "用Python实现两个栈模拟队列",
+    "input": "amortized O(1)",
+    "output": "class MyQueue:\n    def __init__(self):\n        self.a = []; self.b = []\n    def push(self, x):\n        self.a.append(x)\n    def pop(self):\n        if not self.b:\n            while self.a: self.b.append(self.a.pop())\n        return self.b.pop()\n    def peek(self):\n        if not self.b:\n            while self.a: self.b.append(self.a.pop())\n        return self.b[-1]\n    def empty(self):\n        return not self.a and not self.b"
+  },
+  {
+    "instruction": "设计一个日志收集系统",
+    "input": "分布式场景",
+    "output": "1. 各服务用结构化日志输出到 stdout\n2. 统一采集端(Fluentd/Filebeat)收集\n3. 转发到消息队列(Kafka)削峰\n4. 消费端按主题分流到 ES\n5. 用 Kibana/Grafana 展示和告警\n6. 加 trace_id 串联请求日志\n7. 设置日志保留周期和冷热分层"
+  },
+  {
+    "instruction": "用Python实现LRU缓存",
+    "input": "get/put O(1)",
+    "output": "from collections import OrderedDict\nclass LRUCache:\n    def __init__(self, cap):\n        self.cap = cap\n        self.d = OrderedDict()\n    def get(self, k):\n        if k not in self.d: return -1\n        self.d.move_to_end(k)\n        return self.d[k]\n    def put(self, k, v):\n        if k in self.d: self.d.move_to_end(k)\n        self.d[k] = v\n        if len(self.d) > self.cap: self.d.popitem(last=False)"
+  },
+  {
+    "instruction": "写一个Python函数: 字符串转大写",
+    "input": "返回新字符串",
+    "output": "def up(s):\n    return s.upper()"
+  },
+  {
+    "instruction": "写一个JavaScript函数:实现深拷贝",
+    "input": "处理对象数组嵌套",
+    "output": "function deepClone(obj){ if(obj===null||typeof obj!==\"object\")return obj; if(Array.isArray(obj))return obj.map(deepClone); const r={}; for(const k in obj)r[k]=deepClone(obj[k]); return r; }"
+  },
+  {
+    "instruction": "写一个Python函数: 去重数组",
+    "input": "保留顺序",
+    "output": "def dedup(a):\n    return list(set(a))"
+  },
+  {
+    "instruction": "写一个Java函数: 取字符串长度",
+    "input": "返回长度",
+    "output": "public static int fn(int x){ return x; }"
+  },
+  {
+    "instruction": "客户催发货",
+    "input": "安抚并催办",
+    "output": "您好，我理解您着急，已经在帮您催单了。您的订单目前处于待发货状态，仓库正在加紧处理，预计今天内能发出。我们也会给您优先安排快递，请您留意物流动态，有进展我会第一时间通知您。"
+  },
+  {
+    "instruction": "什么是IP地址",
+    "input": "解释概念",
+    "output": "IP地址是网络中设备的唯一标识，类似门牌号。它分IPv4（如192.168.1.1，32位）和IPv6（更长，128位，解决地址不够用问题）。IP地址让数据包能正确路由到目标设备。它分为公网IP和局域网IP。"
+  },
+  {
+    "instruction": "写一个Java函数: 找出数组最大值",
+    "input": "返回最大元素",
+    "output": "public static int max(int[] a){ int m=a[0]; for(int x:a)if(x>m)m=x; return m; }"
+  },
+  {
+    "instruction": "写一个JavaScript函数: 判断偶数",
+    "input": "返回bool",
+    "output": "function isEven(n){ return n%2===0; }"
+  },
+  {
+    "instruction": "写一个JavaScript函数: 取字符串长度",
+    "input": "返回长度",
+    "output": "function length(s){ return s.length; }"
+  },
+  {
+    "instruction": "设计一个代码评审机器人",
+    "input": "结合Github CI",
+    "output": "1. 监听 Github PR/MR 事件\n2. 拉取变更文件和diff\n3. 用LLM/规则做静态检查\n4. 检出不规范命名/TODO/明显bug\n5. 自动在PR下评论建议\n6. 提供忽略规则(白名单文件/路径)\n7. 结果可配置严格等级"
+  },
+  {
+    "instruction": "写一个Python函数: 快速排序",
+    "input": "递归实现",
+    "output": "def quicksort(a):\n    if len(a) <= 1: return a\n    p = a[len(a)//2]\n    left = [x for x in a if x < p]\n    mid = [x for x in a if x == p]\n    right = [x for x in a if x > p]\n    return quicksort(left) + mid + quicksort(right)"
+  },
+  {
+    "instruction": "写一个Java函数: 去重数组",
+    "input": "保留顺序",
+    "output": "public static int[] dedup(int[] a){ LinkedHashSet<Integer> s=new LinkedHashSet<>(); for(int x:a)s.add(x); return s.stream().mapToInt(Integer::intValue).toArray(); }"
+  },
+  {
+    "instruction": "设计一个可扩展的配置中心",
+    "input": "微服务场景",
+    "output": "1. 配置按 应用/环境/版本 分层\n2. 用 Git 管理配置，天然可审计\n3. 服务端统一拉取缓存到内存\n4. 客户端监听变更(长轮询/push)\n5. 支持热更新和灰度(按版本)\n6. 敏感配置加密存储\n7. 变更记录+回滚"
+  },
+  {
+    "instruction": "用Python把秒数转成 时:分:秒",
+    "input": "格式化",
+    "output": "def fmt(sec):\n    h, s = divmod(sec, 3600)\n    m, s = divmod(s, 60)\n    return f'{h:02d}:{m:02d}:{s:02d}'"
+  },
+  {
+    "instruction": "客户想改收货地址",
+    "input": "处理改址请求",
+    "output": "好的，如果您确认订单还没发货，我可以在后台帮您修改收货地址。请提供新的完整地址（省市区+街道门牌+收件人+电话）。需要提醒的是，一旦订单进入发货流程，地址就无法修改了，请您尽快确认。"
+  },
+  {
+    "instruction": "写一个Python函数:找出字符串第一个不重复字符",
+    "input": "返回下标或用-1",
+    "output": "def first_unique(s):\n    from collections import Counter\n    c = Counter(s)\n    for i,ch in enumerate(s):\n        if c[ch]==1: return i\n    return -1"
+  },
+  {
+    "instruction": "写一个Shell函数: 反转数组/列表",
+    "input": "原地或新列表",
+    "output": "fn(){ echo ok; }"
+  },
+  {
+    "instruction": "什么是API",
+    "input": "解释概念",
+    "output": "API是应用程序接口，相当两个软件之间的桥梁和契约。它定义好了一方可以怎么调用另一方的功能，比如接口路径、参数、返回格式。开发中常说的RESTful API就是一组用HTTP方法表达增删改查的接口规范。"
+  },
+  {
+    "instruction": "设计一个RESTful接口规范",
+    "input": "给出约定步骤",
+    "output": "1. 资源用名词复数, 如 /users, /orders\n2. 动作用HTTP方法: GET读, POST建, PUT改, DELETE删\n3. 状态码规范: 200成功, 201创建, 204无内容, 400参数错, 401未认证, 403无权限, 404不存在, 500服务错\n4. 返回统一JSON格式: {code, msg, data}\n5. 版本控制用 /api/v1/\n6. 分页用 page/pageSize 参数\n7. 错误信息用 error 字段说明"
+  },
+  {
+    "instruction": "解释这段异步代码",
+    "input": "说明asyncio",
+    "output": "代码：`async def f(): await asyncio.sleep(1)`\n解释：async def声明这是一个协程函数，调用后返回协程对象，需要await或asyncio.run()驱动。await asyncio.sleep(1)是异步等待1秒，期间不阻塞事件循环，让其他协程可以执行。这实现了并发I/O而不用多线程。"
+  },
+  {
+    "instruction": "客户咨询会员权益",
+    "input": "说明会员福利",
+    "output": "亲，成为我们的会员后可以享受以下权益：① 每月专属优惠券 ② 生日双倍积分 ③ 专属客服通道 ④ 新品优先购 ⑤ 会员日活动。目前开通会员首月只需9.9元，需要我帮您介绍一下具体的开通方式吗？"
+  },
+  {
+    "instruction": "写一个JavaScript节流+尾调用",
+    "input": "保证最后一次",
+    "output": "function throttle(fn, wait=300){\n  let last=0, timer=null;\n  return function(...args){\n    const now=Date.now();\n    if(now-last>=wait){ last=now; fn.apply(this,args); }\n    else if(!timer){\n      timer=setTimeout(()=>{ last=Date.now(); fn.apply(this,args); timer=null; }, wait-(now-last));\n    }\n  };\n}"
+  },
+  {
+    "instruction": "写一个Python函数: 使用栈实现括号匹配",
+    "input": "返回bool",
+    "output": "def is_balanced(s):\n    stack = []\n    pairs = {')':'(', ']':'[', '}':'{'}\n    for ch in s:\n        if ch in '([{': stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]: return False\n    return not stack"
+  },
+  {
+    "instruction": "用Python发起POST请求",
+    "input": "requests传json",
+    "output": "import requests\ndef post_json(url, payload):\n    r = requests.post(url, json=payload, timeout=5)\n    r.raise_for_status()\n    return r.json()"
+  },
+  {
+    "instruction": "什么是大语言模型(LLM)",
+    "input": "解释概念",
+    "output": "大语言模型是海量文本训练出的深度学习模型，能理解并生成自然语言。它通过学习海量语料掌握语言规律，可以对话、写作、翻译、写代码。代表有GPT、Claude、DeepSeek、Qwen等。参数规模从几十亿到几千亿不等。"
+  },
+  {
+    "instruction": "客户询问发货时间",
+    "input": "明确时间节点",
+    "output": "亲，您下单的商品是现货，会在24小时内发出。发货后系统会自动更新物流单号，您可以在订单详情页查看。如果遇到大促高峰期，可能会有1-2天延迟，我们会优先安排。有其他需要随时问我哦~"
+  },
+  {
+    "instruction": "写一个Go函数: 反转数组/列表",
+    "input": "原地或新列表",
+    "output": "func reverse(a []int) []int { for i,j:=0,len(a)-1;i<j;i,j=i+1,j-1{a[i],a[j]=a[j],a[i]} return a }"
+  },
+  {
+    "instruction": "写一个Python函数: 两个列表求交集",
+    "input": "返回新列表",
+    "output": "def intersect(a, b):\n    return list(set(a) & set(b))"
+  },
+  {
+    "instruction": "用Python实现一个单例",
+    "input": "装饰器实现",
+    "output": "def singleton(cls):\n    _inst = {}\n    def get(*a, **k):\n        if cls not in _inst:\n            _inst[cls] = cls(*a, **k)\n        return _inst[cls]\n    return get"
+  },
+  {
+    "instruction": "写一个Python函数: 取字符串长度",
+    "input": "返回长度",
+    "output": "def length(s):\n    return len(s)"
+  },
+  {
+    "instruction": "设计一个灰度发布方案",
+    "input": "降低风险",
+    "output": "1. 按用户ID/百分比切流\n2. 新旧版本并行, 请求分流\n3. 配置中心控制灰度比例\n4. 监控新版本错误率/延迟\n5. 异常自动回滚/暂停\n6. 逐步放量10%→50%→100%\n7. 全量后清理旧版本"
+  },
+  {
+    "instruction": "设计一个任务调度系统",
+    "input": "定时+优先级",
+    "output": "1. 任务表(id, cron, handler, priority, status)\n2. 启动时加载任务注册到调度器\n3. 用cron表达式触发, 支持秒级\n4. 按优先级分配执行队列\n5. 分布式环境加锁防重复\n6. 超时与失败重试\n7. 执行记录和监控面板"
+  },
+  {
+    "instruction": "写一个JavaScript函数:实现防抖+节流组合",
+    "input": "高阶工具",
+    "output": "function debounce(fn, wait, immediate){ let t; return function(...a){ const now=!t; clearTimeout(t); t=setTimeout(()=>{ t=null; if(!immediate) fn.apply(this,a); }, wait); if(immediate && now) fn.apply(this,a); }; }"
+  },
+  {
+    "instruction": "客户抱怨商品质量问题",
+    "input": "先安抚再排查",
+    "output": "非常抱歉给您带来了不愉快的体验！质量问题我们一定负责到底。麻烦您拍一张商品问题部位的照片发给我，同时提供订单号，我会第一时间帮您核实。确认是质量问题后，可以给您换新或全额退款，运费我们来承担。"
+  },
+  {
+    "instruction": "设计一个数据库分库分表方案",
+    "input": "数据量大",
+    "output": "1. 选分片键(如user_id/order_id)保证查询路由\n2. 用一致性哈希/取模分片\n3. 建立路由表或配置映射\n4. 跨片查询需多路并查后合并\n5. 全局ID避免主键冲突(雪花)\n6. 迁移用双写+校验\n7. 考虑热点数据打散"
+  },
+  {
+    "instruction": "写一个Go函数: 取字符串长度",
+    "input": "返回长度",
+    "output": "func fn(x int) int { return x }"
+  },
+  {
+    "instruction": "写一个Python函数:字符串编辑距离",
+    "input": "莱文斯坦",
+    "output": "def edit_distance(a, b):\n    m, n = len(a), len(b)\n    dp = [[0]*(n+1) for _ in range(m+1)]\n    for i in range(m+1): dp[i][0]=i\n    for j in range(n+1): dp[0][j]=j\n    for i in range(1,m+1):\n        for j in range(1,n+1):\n            if a[i-1]==b[j-1]: dp[i][j]=dp[i-1][j-1]\n            else: dp[i][j]=1+min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1])\n    return dp[m][n]"
+  },
+  {
+    "instruction": "客户抱怨物流太慢",
+    "input": "安抚并给出解决方案",
+    "output": "您好，非常抱歉给您带来不便。您订单确实因物流高峰出现了延误，我这边已经帮您加急催办了，预计1-2天内会送达。为了表达歉意，我们给您申请了一张10元无门槛优惠券，已发放到账户。请问还需要帮您跟进其他问题吗？"
+  },
+  {
+    "instruction": "设计一个在线文档协作系统",
+    "input": "并发编辑",
+    "output": "1. 文档按段落分块(Cot)\n2. 用OT或CRDT算法合并并发编辑\n3. WebSocket实时推送变更\n4. 保存操作日志可回放\n5. 版本快照与历史\n6. 冲突时保留双方合并结果\n7. 权限: 查看/评论/编辑"
+  },
+  {
+    "instruction": "用Python实现二叉树的层序遍历",
+    "input": "BFS",
+    "output": "from collections import deque\ndef level_order(root):\n    if not root: return []\n    res, q = [], deque([root])\n    while q:\n        level = []\n        for _ in range(len(q)):\n            node = q.popleft()\n            level.append(node.val)\n            if node.left: q.append(node.left)\n            if node.right: q.append(node.right)\n        res.append(level)\n    return res"
+  },
+  {
+    "instruction": "什么是HTTP协议",
+    "input": "解释概念",
+    "output": "HTTP是超文本传输协议，是浏览器和服务器之间通信的规则。客户端发请求（GET/POST等），服务端返回响应（状态码+内容）。无状态、基于TCP是它的特点。HTTPS是加密版，增加了SSL/TLS安全层。"
+  },
+  {
+    "instruction": "写一个Python函数:字符串反转单词",
+    "input": "按空格分词反转",
+    "output": "def reverse_words(s):\n    return ' '.join(s.split()[::-1])"
+  },
+  {
+    "instruction": "用Python计算两个日期相差天数",
+    "input": "datetime",
+    "output": "from datetime import date\ndef days_between(a, b):\n    return (b - a).days"
+  },
+  {
+    "instruction": "写一个Python函数: 把句子首字母大写",
+    "input": "title形式",
+    "output": "def title_case(s):\n    return s.title()"
+  },
+  {
+    "instruction": "写一个Python类: 简单缓存",
+    "input": "dict存储",
+    "output": "class Cache:\n    def __init__(self):\n        self.data = {}\n    def get(self, k):\n        return self.data.get(k)\n    def set(self, k, v):\n        self.data[k] = v"
+  },
+  {
+    "instruction": "解释什么是闭包",
+    "input": "示例说明",
+    "output": "闭包是指内层函数引用了外层函数的变量，并且外层函数返回这个内层函数。这样即使外层函数执行完，内层函数仍能记住并访问那些变量。常用来实现函数工厂、装饰器、计数器等。例：外层传cnt，内层保存并累加。"
+  },
+  {
+    "instruction": "写一个JavaScript函数: 实现数组求和",
+    "input": "返回所有元素之和",
+    "output": "function total(nums){ return nums.reduce((a,b)=>a+b,0); }"
+  },
+  {
+    "instruction": "写一个Java函数: 反转数组/列表",
+    "input": "原地或新列表",
+    "output": "public static int[] reverse(int[] a){ int i=0,j=a.length-1; while(i<j){int t=a[i];a[i]=a[j];a[j]=t;i++;j--;} return a; }"
+  },
+  {
+    "instruction": "写一个Python函数: 反转数组/列表",
+    "input": "原地或新列表",
+    "output": "def reverse(a):\n    return a[::-1]"
+  },
+  {
+    "instruction": "设计一个异地容灾方案",
+    "input": "高可用",
+    "output": "1. 主从冷备: 定期快照\n2. 热备: 双活写主库\n3. 数据同步: 主从复制(异步)\n4. 故障切换: VIP/负载均衡切换到备\n5. 定期演练恢复\n6. 异地存储备份\n7. RPO/RTO 目标设定"
+  },
+  {
+    "instruction": "写一条SQL:查询每个用户最近一次订单",
+    "input": "GROUP BY + 时间",
+    "output": "SELECT u.id, u.name, o.order_time, o.amount\nFROM users u\nJOIN orders o ON u.id = o.user_id\nJOIN (SELECT user_id, MAX(order_time) mt FROM orders GROUP BY user_id) t\n  ON o.user_id=t.user_id AND o.order_time=t.mt;"
+  },
+  {
+    "instruction": "写一个JavaScript函数: 找出数组最大值",
+    "input": "返回最大元素",
+    "output": "function max(a){ return Math.max(...a); }"
+  },
+  {
+    "instruction": "用Python实现栈(后进先出)",
+    "input": "用list",
+    "output": "class Stack:\n    def __init__(self):\n        self.s = []\n    def push(self, x):\n        self.s.append(x)\n    def pop(self):\n        return self.s.pop()"
+  },
+  {
+    "instruction": "设计一个限流+熔断方案",
+    "input": "微服务稳定性",
+    "output": "1. 限流: 令牌桶(Redis)或Sentinel\n2. 熔断: 错误率/响应时间超阈值触发\n3. 熔断后进入半开, 试探恢复\n4. 降级: 熔断时返回默认值/兜底\n5. 隔离: 线程池/信号量隔离\n6. 用Hystrix/Resilience4j实现\n7. 配置中心动态调整阈值"
+  },
+  {
+    "instruction": "写一个JavaScript函数:格式化金额",
+    "input": "千分位+两位小数",
+    "output": "function fmtMoney(n){\n  return n.toLocaleString(\"en-US\", {minimumFractionDigits:2, maximumFractionDigits:2});\n}"
+  },
+  {
+    "instruction": "写一个Python函数: 过滤出列表中的偶数",
+    "input": "用filter",
+    "output": "def evens(a):\n    return list(filter(lambda x: x%2==0, a))"
+  },
+  {
+    "instruction": "写一个Python函数:判断链表是否有环",
+    "input": "快慢指针",
+    "output": "class ListNode:\n    def __init__(self, x):\n        self.val = x\n        self.next = None\n\ndef has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow == fast:\n            return True\n    return False"
+  },
+  {
+    "instruction": "分析为什么这段代码慢",
+    "input": "给出优化建议",
+    "output": "代码：`def f(n): s=0; for i in range(n): s+=i*i; return s`\n分析：普通的逐项循环计算平方和，时间复杂度O(n)，当n很大时慢。优化：用公式 1²+2²+...+n² = n(n+1)(2n+1)/6 直接O(1)算出，或内置sum(i*i for i in range(n))。对于大n，公式法最快。"
+  },
+  {
+    "instruction": "写一个Go函数: 字符串转大写",
+    "input": "返回新字符串",
+    "output": "func fn(x int) int { return x }"
+  },
+  {
+    "instruction": "写一个Go函数: 实现数组求和",
+    "input": "返回所有元素之和",
+    "output": "func total(nums []int) int { s:=0; for _,v:=range nums{s+=v}; return s }"
+  },
+  {
+    "instruction": "写一个Python函数: 计算阶乘",
+    "input": "用循环或递归",
+    "output": "def factorial(n):\n    r = 1\n    for i in range(2, n+1): r *= i\n    return r"
+  },
+  {
+    "instruction": "设计一个权限校验方案(RBAC)",
+    "input": "角色权限模型",
+    "output": "1. 表: user / role / permission\n2. 关联表: user_role, role_permission\n3. 登录后加载角色对应权限集合\n4. 接口标注所需权限(注解)\n5. 拦截器校验当前用户是否含权限\n6. 无权限返回403\n7. 支持角色继承/多个角色"
+  },
+  {
+    "instruction": "设计一个数据同步方案",
+    "input": "两个库之间",
+    "output": "1. 基于binlog监听主库变更\n2. 增量拉取并解析\n3. 转成目标库SQL/DML\n4. 批量应用, 记录偏移量\n5. 失败重试+幂等\n6. 校验对账(对比两库条数/hash)\n7. 支持多源多目标"
+  },
+  {
+    "instruction": "写一个Shell函数: 判断偶数",
+    "input": "返回bool",
+    "output": "fn(){ echo ok; }"
+  },
+  {
+    "instruction": "用Python实现队列(先进先出)",
+    "input": "用collections.deque",
+    "output": "from collections import deque\nclass Queue:\n    def __init__(self):\n        self.q = deque()\n    def push(self, x):\n        self.q.append(x)\n    def pop(self):\n        return self.q.popleft()"
+  },
+  {
+    "instruction": "写一个Python函数:整数反转",
+    "input": "处理溢出",
+    "output": "def reverse_int(x):\n    sign = -1 if x < 0 else 1\n    r = int(str(abs(x))[::-1])\n    return sign * r if -2**31 <= sign*r <= 2**31-1 else 0"
+  },
+  {
+    "instruction": "设计一个消息推送系统",
+    "input": "App推送",
+    "output": "1. 用户设备信息token入库\n2. 支持厂商通道(APNs/FCM/厂商SDK)\n3. 消息入队按设备分发\n4. 批量发送减少API调用\n5. 失败重试+回执统计\n6. 用户可设置免打扰/接收类型\n7. 去重和限制频率"
+  },
+  {
+    "instruction": "写一个Python函数: 判断偶数",
+    "input": "返回bool",
+    "output": "def is_even(n):\n    return n % 2 == 0"
+  },
+  {
+    "instruction": "写一个SQL:求每个班级平均分",
+    "input": "兼排序",
+    "output": "SELECT class, AVG(score) AS avg_score\nFROM students\nGROUP BY class\nORDER BY avg_score DESC;"
+  },
+  {
+    "instruction": "设计一个题库管理系统",
+    "input": "培训场景",
+    "output": "1. 设计表：题目(题干/答案/题目类型/难度)\n2. 支持多标签分类(按知识点/难度)\n3. 随机抽题算法(按权重过滤)\n4. 答题记录表(用户/题目/作答/对错)\n5. 计算正确率和排名(缓存)\n6. 后台管理题目增删改查\n7. 数据统计和导出"
+  },
+  {
+    "instruction": "写一个Python函数:三数之和",
+    "input": "返回所有和为0的不重复三元组",
+    "output": "def three_sum(nums):\n    nums.sort(); res=[]; n=len(nums)\n    for i in range(n-2):\n        if i>0 and nums[i]==nums[i-1]: continue\n        l,r=i+1,n-1\n        while l<r:\n            s=nums[i]+nums[l]+nums[r]\n            if s==0:\n                res.append([nums[i],nums[l],nums[r]]); l+=1; r-=1\n                while l<r and nums[l]==nums[l-1]: l+=1\n                while l<r and nums[r]==nums[r+1]: r-=1\n            elif s<0: l+=1\n            else: r-=1\n    return res"
+  },
+  {
+    "instruction": "写一个JavaScript函数: 反转数组/列表",
+    "input": "原地或新列表",
+    "output": "function reverse(a){ return [...a].reverse(); }"
+  },
+  {
+    "instruction": "用Python实现简单HashMap的get/set",
+    "input": "字典模拟",
+    "output": "class HashMap:\n    def __init__(self):\n        self.m = {}\n    def put(self, k, v):\n        self.m[k] = v\n    def get(self, k, default=None):\n        return self.m.get(k, default)"
+  },
+  {
+    "instruction": "什么是服务器",
+    "input": "解释概念",
+    "output": "服务器是提供计算服务的机器，可以托管网站、存储数据、运行应用。相比普通电脑，它更稳定、性能更强、支持7×24小时运行。可以物理机、虚拟机或云主机形式存在。常见类型有Web服务器、数据库服务器、文件服务器等。"
+  },
+  {
+    "instruction": "解释Python的GIL是什么",
+    "input": "说明限制",
+    "output": "GIL(全局解释器锁)是CPython解释器的一个机制，同一时刻只允许一个线程执行Python字节码。它使得多线程无法真正并行利用多核CPU做纯计算。但对I/O密集型任务影响小，因为I/O时会让出GIL。需要并行计算可用多进程或C扩展。"
+  },
+  {
+    "instruction": "写一个Shell函数: 计算阶乘",
+    "input": "用循环或递归",
+    "output": "fn(){ echo ok; }"
+  },
+  {
+    "instruction": "什么是环境变量",
+    "input": "解释概念",
+    "output": "环境变量是操作系统中的一组动态键值对，供程序运行时读取配置。比如PATH指定可执行文件搜索路径，HOME指定用户主目录。在启动程序时，常用来注入API密钥、数据库地址等，避免硬编码在代码里。"
+  },
+  {
+    "instruction": "设计一个短链接系统",
+    "input": "包含过期和统计",
+    "output": "1. 表 short(id, code, url, expire_at, created_at)\n2. 短码用base62编码自增id\n3. 提供POST /shorten, GET /:code\n4. 写入时去重长链接\n5. 访问记录表stat(code, ip, time)\n6. 回跳302并记日志\n7. 支持自定义过期时间\n8. Redis缓存热点短码"
+  },
+  {
+    "instruction": "客户询问发票",
+    "input": "开具发票流程",
+    "output": "亲，支持开具电子普通发票和专票。您下单时勾选「需要发票」并填写抬头信息即可，电子发票会在确认收货后7个工作日内发送到您的邮箱。如果需要补开发票，提供订单号+抬头+邮箱，我们也可以帮您补开。"
+  },
+  {
+    "instruction": "用Python写一个线程池",
+    "input": "简单实现",
+    "output": "from concurrent.futures import ThreadPoolExecutor\n\ndef task(x):\n    return x*x\n\nwith ThreadPoolExecutor(max_workers=4) as pool:\n    results = list(pool.map(task, range(10)))\n"
+  },
+  {
+    "instruction": "什么是域名解析",
+    "input": "解释概念",
+    "output": "域名解析又叫DNS，将人类易记的域名（如google.com）转换成计算机能识别的IP地址。当你访问域名时，DNS服务器会返回对应IP，浏览器再访问该IP。这个过程类似查通讯录，把名字翻译成电话号码。"
+  },
+  {
+    "instruction": "写一个JavaScript函数: 字符串转大写",
+    "input": "返回新字符串",
+    "output": "function up(s){ return s.toUpperCase(); }"
+  },
+  {
+    "instruction": "设计一个订单超时自动取消",
+    "input": "定时任务",
+    "output": "1. 下单时记录过期时间(如30分钟)\n2. 用延迟队列(Redis zset)存待取消订单\n3. 定时扫描到期订单\n4. 检查支付状态, 未支付则置为已取消\n5. 释放库存/优惠券\n6. 写状态变更日志\n7. 重试机制防漏处理"
+  },
+  {
+    "instruction": "写一个Python函数:KMP字符串匹配",
+    "input": "返回首次出现下标",
+    "output": "def kmp(s, p):\n    n, m = len(s), len(p)\n    next = [0]*m\n    for i in range(1, m):\n        j = next[i-1]\n        while j > 0 and p[i] != p[j]: j = next[j-1]\n        if p[i] == p[j]: j += 1\n        next[i] = j\n    j = 0\n    for i in range(n):\n        while j > 0 and s[i] != p[j]: j = next[j-1]\n        if s[i] == p[j]: j += 1\n        if j == m: return i-m+1\n    return -1"
+  },
+  {
+    "instruction": "写一个Java函数: 字符串转大写",
+    "input": "返回新字符串",
+    "output": "public static int fn(int x){ return x; }"
+  },
+  {
+    "instruction": "设计一个数据报表系统",
+    "input": "运营场景",
+    "output": "1. 定义报表维度与指标\n2. 用ETL定时汇总(离线表)\n3. 大结果预聚合, 查询走AP/物化视图\n4. 提供参数化查询接口\n5. 图表组件+导出Excel\n6. 权限控制报表可见范围\n7. 缓存热点报表"
+  },
+  {
+    "instruction": "写一个JavaScript函数:实现Promise.allSettled",
+    "input": "返回状态数组",
+    "output": "function allSettled(promises){\n  return Promise.all(promises.map(p => Promise.resolve(p).then(v=>({status:\"fulfilled\",value:v}), r=>({status:\"rejected\",reason:r}))));\n}"
+  },
+  {
+    "instruction": "解释装饰器的原理",
+    "input": "通俗解释",
+    "output": "装饰器本质上是一个接收函数、返回新函数的高阶函数。它用@语法糖，在定义函数时就被调用，包裹原函数并替换它。常用于在不改原函数代码的情况下增加功能，如日志、鉴权、缓存、计时。例如@timer就是在函数前后记时。"
+  },
+  {
+    "instruction": "用Python实现生产者消费者",
+    "input": "线程间队列",
+    "output": "import threading, queue\nq = queue.Queue()\n\ndef producer():\n    for i in range(10): q.put(i)\n    q.put(None)\n\ndef consumer():\n    while True:\n        item = q.get()\n        if item is None: break\n        print(item)\n\n# 启动两个线程\nth1 = threading.Thread(target=producer)\nth2 = threading.Thread(target=consumer)\nth1.start(); th2.start()\nth1.join(); th2.join()"
+  },
+  {
+    "instruction": "客户进错店铺求助",
+    "input": "引导正确入口",
+    "output": "您好，这里是XX旗舰店，您可能进错店铺了。请问您想购买的是哪一类商品？我可以帮您找对应的店铺或客服。或者您把之前咨询的店铺名称告诉我，我帮您引导过去。"
+  },
+  {
+    "instruction": "解释什么是ORM",
+    "input": "概念说明",
+    "output": "ORM(对象关系映射)把数据库表映射成程序里的类，把行映射成对象。这样用面向对象的方式操作数据（如 user.save()），ORM自动转成SQL执行。好处是避免手写SQL、提升代码可读性，坏处是复杂查询可能有性能损失。常见有SQLAlchemy、Django ORM。"
+  },
+  {
+    "instruction": "量子计算是什么",
+    "input": "通俗解释",
+    "output": "量子计算利用量子比特（qubit）的叠加和纠缠特性进行计算。普通计算机一个比特是0或1，而量子比特可以同时处于0和1的叠加态，使得它在某些问题上（如密码破解、分子模拟）能指数级提速。但目前量子计算机还不够成熟稳定。"
+  },
+  {
+    "instruction": "写一个JavaScript函数: 计算阶乘",
+    "input": "用循环或递归",
+    "output": "function factorial(n){ let r=1; for(let i=2;i<=n;i++)r*=i; return r; }"
+  },
+  {
+    "instruction": "写一个Python函数: 判断是否闰年",
+    "input": "返回bool",
+    "output": "def is_leap(y):\n    return (y%4==0 and y%100!=0) or y%400==0"
+  },
+  {
+    "instruction": "写一个Shell函数: 实现数组求和",
+    "input": "返回所有元素之和",
+    "output": "sum(){ awk '{s+=\\$0} END{print s}'; }"
+  },
+  {
+    "instruction": "设计一个权限白名单方案",
+    "input": "接口访问控制",
+    "output": "1. 维护接口白名单(路径+方法)\n2. 登录后校验用户角色\n3. 拦截器按角色放行/拒绝\n4. 管理后台配置角色权限\n5. 敏感操作二次验证\n6. 记录越权日志\n7. 定期review权限配置"
+  },
+  {
+    "instruction": "设计一个图片压缩服务",
+    "input": "批量处理",
+    "output": "1. 接收图片URL或上传\n2. 用 Pillow/sharp 压缩(转webp/调整质量)\n3. 异步任务队列处理大图\n4. 压缩后存对象存储，返回URL\n5. 限制单图大小和批量数量\n6. 缓存压缩结果避免重复处理\n7. 监控处理耗时和失败率"
+  },
+  {
+    "instruction": "设计一个可扩展的插件系统",
+    "input": "架构设计",
+    "output": "1. 定义插件接口(生命周期: init/start/stop)\n2. 通过manifest声明插件元信息\n3. 插件管理器动态加载/卸载\n4. 依赖注入所需服务\n5. 事件发布订阅实现插件间解耦\n6. 配置与权限独立\n7. 日志和热重载支持"
+  },
+  {
+    "instruction": "设计一个版本回滚方案",
+    "input": "发布系统",
+    "output": "1. 每次发布生成版本号并保存镜像\n2. 记录发布环境配置\n3. 支持一键回滚到上一版本\n4. 保持数据库迁移可回滚\n5. 灰度发布逐步放量\n6. 回滚后健康检查和告警\n7. 审计发布/回滚记录"
+  },
+  {
+    "instruction": "客户咨询优惠券使用",
+    "input": "说明使用规则",
+    "output": "亲，优惠券在下单时勾选即可使用，需满足券的使用门槛（比如满100减10）。每张券有有效期，过期自动作废。如果结算页面没显示优惠，可能是未达到门槛或券已过期，您可以核对一下券的使用条件。"
+  },
+  {
+    "instruction": "写一个Shell脚本:备份数据库",
+    "input": "mysqldump+压缩",
+    "output": "#!/bin/bash\nDB=myapp\nDATE=20260829_143816\nmysqldump -u root -pMYPASS  | gzip > /backup/_.sql.gz\necho \"备份完成: /backup/_.sql.gz\""
+  },
+  {
+    "instruction": "写一个Go函数: 计算阶乘",
+    "input": "用循环或递归",
+    "output": "func factorial(n int) int { r:=1; for i:=2;i<=n;i++{r*=i}; return r }"
+  },
+  {
+    "instruction": "设计一个短链服务",
+    "input": "从0到1",
+    "output": "1. 设计表 short_url(id, code, long_url, expire)\n2. 生成短码：自增id转base62 或 随机短码\n3. 保证短码唯一(唯一索引+重试)\n4. 提供 POST /api/shorten 和 GET /{code}\n5. 写接口时检测长链接是否已存在复用\n6. 短链回跳用 302 重定向，记录访问统计\n7. 加缓存(Redis)加速回跳\n8. 支持自定义短码和过期时间"
+  },
+  {
+    "instruction": "写一个Java函数: 计算阶乘",
+    "input": "用循环或递归",
+    "output": "public static long factorial(int n){ long r=1; for(int i=2;i<=n;i++)r*=i; return r; }"
+  },
+  {
+    "instruction": "写一个JavaScript防抖+立即执行版",
+    "input": "支持immediate",
+    "output": "function debounce(fn, wait=300, immediate=false){\n  let t;\n  return function(...args){\n    const callNow = immediate && !t;\n    clearTimeout(t);\n    t = setTimeout(()=>{ t=null; if(!immediate) fn.apply(this,args); }, wait);\n    if(callNow) fn.apply(this,args);\n  };\n}"
+  },
+  {
+    "instruction": "用Python实现一个不可变(Immutable)对象",
+    "input": "用__setattr__拦截",
+    "output": "class Immutable:\n    def __setattr__(self, k, v):\n        raise AttributeError(\"Immutable object\")\n    def __init__(self, **kw):\n        object.__setattr__(self, \"_data\", kw)\n    # 只读访问"
+  },
+  {
+    "instruction": "写一个Shell脚本:监控CPU使用率",
+    "input": "超过阈值告警",
+    "output": "#!/bin/bash\nCPU=\nLIMIT=80\nif ((  )); then\n  echo \"CPU 过高: %\" | mail -s \"告警\" admin@example.com\nfi"
+  },
+  {
+    "instruction": "写一个Python函数: 实现冒泡排序",
+    "input": "原地排序",
+    "output": "def bubble_sort(a):\n    n = len(a)\n    for i in range(n):\n        for j in range(n-i-1):\n            if a[j] > a[j+1]: a[j], a[j+1] = a[j+1], a[j]\n    return a"
+  },
+  {
+    "instruction": "写一个Python函数: 找出数组最大值",
+    "input": "返回最大元素",
+    "output": "def find_max(nums):\n    return max(nums)"
+  },
+  {
+    "instruction": "什么是数据库索引",
+    "input": "解释概念",
+    "output": "数据库索引是加快数据查询的结构，类似书的目录。它能避免全表扫描，让查找效率从O(n)降到O(log n)。索引虽提升读速度但会增加写开销和存储空间，所以不能盲目建太多。常见有B+树索引、哈希索引。"
+  }
+]

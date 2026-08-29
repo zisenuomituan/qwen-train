@@ -1,0 +1,13 @@
+# 训练产物
+output-qwen-coder-7b/
+*.safetensors
+*.adapter_model
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 系统
+.DS_Store
